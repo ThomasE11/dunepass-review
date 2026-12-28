@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f1">
+<title>DunePass · Check your VPN route</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/mark.svg" alt="" width="36" height="36">DunePass</a><button id="guide" class="quiet">Connection guide <span aria-hidden="true">↗</span></button></header>
+<main>
+<section class="hero" aria-labelledby="country">
+<p class="eyebrow"><span class="pulse"></span> Internet exit</p>
+<h1 id="country" aria-live="polite">Checking…</h1>
+<div class="address"><span id="ip">Finding public address</span><button id="reveal" class="text" hidden>Show</button></div>
+<button id="check" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 1 0 0 6m0-12v6h-6" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Check again</button>
+<div id="stamp"></div>
+</section>
+<div class="grid">
+<section class="panel"><h2>Check a location</h2>
+<p>Select the country you expect to see after connecting in your VPN app.</p>
+<label for="target">Expected exit</label><select id="target"><option value="">Choose a country</option></select>
+<p class="result" id="match" role="status">Waiting for a location</p></section>
+<section class="panel"><h2>Compare routes</h2>
+<p>Save this address before switching your VPN on. Then check again to see if it changed.</p>
+<div class="row"><button id="save" disabled>Save current route</button><button class="text" id="clear" hidden>Clear</button></div>
+<p id="comparison" class="result" role="status">No route saved in this tab</p>
+</section></div>
+<details><summary>What does this test show?</summary><p>This page sees the public address used for its own request. An address or country match alone cannot confirm encryption, DNS protection or how other apps are routed. Mobile data, browser relays and changing networks can also affect the result.</p><p>Vercel handles the connection and estimates its country. DunePass keeps your comparison in this tab’s memory. Refreshing clears it. No VPN credentials are needed.</p></details>
+</main>
+<footer><span>DunePass</span><span>Route checker · Personal pilot</span></footer>
+<dialog id="help"><button id="close" class="quiet" aria-label="Close guide">×</button><h2>Check your VPN</h2>
+<ol><li>Switch to mobile data or a network away from home. With the VPN off, choose <strong>Save current route</strong>.</li><li>Connect using a trusted profile in <a href="https://www.wireguard.com/install/" rel="noreferrer" target="_blank">WireGuard</a>. For a Tailscale home exit, select an approved device under Exit Node in Tailscale.</li><li>Return to this tab. Choose your expected country and press <strong>Check again</strong>. Compare the public address with your gateway.</li></ol>
+<p>Connection controls live in your VPN app. Keep private keys and setup QR codes off this website.</p></dialog>
+</body></html>
